@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:medibook/contract/keys.dart';
 import 'package:medibook/contract/service_scope.dart';
+import 'package:medibook/screens/doctors_screen.dart';
 
 
 
@@ -135,7 +136,7 @@ class _LoginScreen extends State<LoginScreen>{
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const DoctorsScreen(),
+                                builder: (context) =>  DoctorsScreen(),
                               ),
                             );
                           } catch (e) {
@@ -177,7 +178,7 @@ class _LoginScreen extends State<LoginScreen>{
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => const DoctorsScreen(),
+                              builder: (context) =>  DoctorsScreen(),
                             ),
                           );
                         } catch (e) {

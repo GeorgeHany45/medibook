@@ -57,11 +57,9 @@ class SqfliteAppointmentStore implements AppointmentStore {
 
     return db.insert('appointments', map);
   }
-
   @override
   Future<List<Appointment>> getAll() async {
     final db = await _open();
-
     final order = Variant.sortNewestFirst ? 'DESC' : 'ASC';
 
     final rows = await db.query(

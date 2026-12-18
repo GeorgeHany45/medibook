@@ -1,7 +1,9 @@
 
 import 'package:flutter/material.dart';
+import 'package:medibook/contract/keys.dart';
 import 'package:medibook/contract/service_scope.dart';
 import 'package:medibook/models/doctor.dart';
+import 'package:medibook/screens/booking_screen.dart';
 import 'package:medibook/screens/login_screen.dart';
 
 
@@ -9,7 +11,7 @@ import 'package:medibook/screens/login_screen.dart';
 
 class DoctorsScreen extends StatefulWidget {
 
-  DoctorsScreen({super.key});
+  const DoctorsScreen({super.key});
 
   @override
     State<DoctorsScreen> createState() => _DoctorsScreenState();
@@ -48,13 +50,13 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
   Widget build(BuildContext context) {
     Widget body;
     if (_loading) {
-      body = const Center(child: CircularProgressIndicator());
+      body = const Center(key: K.doctorsLoading,child: CircularProgressIndicator());
     } else if (_error != null) {
       body = Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(_error!, style: const TextStyle(color: Colors.red)),
+            Text(_error!,key: K.doctorsError, style: const TextStyle(color: Colors.red)),
             TextButton(onPressed: _loadDoctors, child: const Text('Retry')),
           ],
         ),
@@ -65,13 +67,23 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
         itemCount: _doctors.length,
         itemBuilder: (context, index) {
           final d = _doctors[index];
-          return Card(
+          return Card(key: K.doctorCard(d.id),
             child: ListTile(
                 title: Text(
                   d.name,
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
               subtitle: Text('${d.city}, ${d.phone}'),
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => BookingScreen(
+                    doctorId: d.id,
+                    doctorName: d.name,
+                    doctorCity: d.city,
+                  ),
+                ),
+              ),
             ),
           );
         },
@@ -82,7 +94,7 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
       appBar: AppBar(
         title: const Text('Doctors'),
         actions: [
-            IconButton(
+            IconButton(key: K.openAppointments,
               icon: const Icon(Icons.calendar_month),
               onPressed: () {
                 Navigator.push(
@@ -93,7 +105,7 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
                 );
               },
             ),
-          IconButton(
+          IconButton(key: K.logout,
             icon: const Icon(Icons.logout),
             onPressed: () async {
               await ServiceScope.of(context).auth.signOut();
@@ -119,6 +131,7 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
           children: [
             Text(
               'Hello, ${ServiceScope.of(context).auth.currentEmail}',
+              key: K.greeting,
               style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
