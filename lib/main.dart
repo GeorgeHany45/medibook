@@ -7,7 +7,7 @@ import 'app.dart';
 import 'services/firebase_auth_service.dart';
 import 'services/http_doctor_api.dart';
 import 'data/sqflite_appointment_store.dart';
-
+//I, George Hany Samy (22P0173), did this exam alone, without help from other students, and used AI only as allowed in section 8.1 and declared in my AI chat history.
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
