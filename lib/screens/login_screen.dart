@@ -157,6 +157,7 @@ class _LoginScreen extends State<LoginScreen>{
                         ),
                         child: const Text('Sign in'),
                       ),
+                      const SizedBox(height: 16),
                       ElevatedButton(key: K.register,onPressed: ()async {
                         if (!_formKey.currentState!.validate()) {
                           return;
