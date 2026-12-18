@@ -1,14 +1,14 @@
 import 'package:medibook/variant.dart';
 
-class Validators {
-  static String? validatePatientName(String? v) {
+
+   String? validatePatientName(String? v) {
     if (v == null || v.trim().isEmpty) {
       return 'Enter the patient name';
     }
     return null;
   }
 
-  static String? validatePhone(String? v) {
+   String? validatePhone(String? v) {
     if (v == null || v.trim().isEmpty) {
       return 'Enter a phone number';
     }
@@ -22,7 +22,7 @@ class Validators {
     return null;
   }
 
-  static String? validateDate(String? v) {
+   String? validateDate(String? v) {
     if (v == null || v.trim().isEmpty) {
       return 'Choose a date';
     }
@@ -32,7 +32,7 @@ class Validators {
     return null;
   }
 
-  static String? validateTime(String? v) {
+   String? validateTime(String? v) {
     if (v == null || v.trim().isEmpty) {
       return 'Choose a time';
     }
@@ -41,4 +41,3 @@ class Validators {
     }
     return null;
   }
-}

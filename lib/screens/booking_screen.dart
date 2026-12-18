@@ -92,13 +92,13 @@ class _BookingScreenState extends State<BookingScreen> {
                 fillColor: Colors.white,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
-                ),) , validator: Validators.validatePatientName),
+                ),) , validator: validatePatientName),
               const SizedBox(height: 12),
               TextFormField( key:K.phone,controller:_phone,decoration: InputDecoration(labelText: 'Phone',filled: true,
                 fillColor: Colors.white,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
-                ),) , validator: Validators.validatePhone),
+                ),) , validator: validatePhone),
               const SizedBox(height: 12),
               TextFormField( readOnly: true,key:K.date,controller: _date,onTap: () async {
                 final picked = await showDatePicker(
@@ -115,7 +115,7 @@ class _BookingScreenState extends State<BookingScreen> {
                 fillColor: Colors.white,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
-                ),) , validator: Validators.validateDate),
+                ),) , validator: validateDate),
               const SizedBox(height: 12),
               TextFormField( readOnly: true,key:K.time,controller:_time,onTap: () async {
                 final picked =
@@ -128,7 +128,7 @@ class _BookingScreenState extends State<BookingScreen> {
                 fillColor: Colors.white,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
-                ),) , validator: Validators.validateTime),
+                ),) , validator: validateTime),
               const SizedBox(height: 12),
               if (_message != null)
                 Text(

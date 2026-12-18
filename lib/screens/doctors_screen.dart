@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:medibook/contract/keys.dart';
 import 'package:medibook/contract/service_scope.dart';
 import 'package:medibook/models/doctor.dart';
+import 'package:medibook/screens/appointments_screen.dart';
 import 'package:medibook/screens/booking_screen.dart';
 import 'package:medibook/screens/login_screen.dart';
 
@@ -50,7 +51,7 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
   Widget build(BuildContext context) {
     Widget body;
     if (_loading) {
-      body = const Center(key: K.doctorsLoading,child: CircularProgressIndicator());
+      body = const Center(child:CircularProgressIndicator(key: K.doctorsLoading,));
     } else if (_error != null) {
       body = Center(
         child: Column(
@@ -68,6 +69,7 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
         itemBuilder: (context, index) {
           final d = _doctors[index];
           return Card(key: K.doctorCard(d.id),
+            color: Colors.white,
             child: ListTile(
                 title: Text(
                   d.name,
@@ -100,7 +102,7 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => const AppointmentsScreen(),
+                    builder: (context) =>  const AppointmentsScreen(),
                   ),
                 );
               },
